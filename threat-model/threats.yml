@@ -4,3 +4,10 @@
   rule: Only the owner can see their basket
   status: mitigated
   test: security-tests/test_t001_basket_idor.py
+- id: T-002
+  problem: A user can read another user's basket items
+  why: The server does not check who owns the basket item
+  rule: Only the owner can see their basket items
+  status: mitigated
+  test: security-tests/test_t002_basket_item_idor.py
+  found_by: AI detector, confirmed by a human
