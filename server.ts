@@ -402,6 +402,10 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   /* BasketItems: API only accessible for authenticated users */
   app.use('/api/BasketItems', security.isAuthorized())
   app.use('/api/BasketItems/:id', security.isAuthorized())
+  app.use('/api/BasketItems/:id', utils.asyncHandler(basketItems.onlyOwnBasketItem()))
+  app.get('/api/BasketItems', security.denyAll())
+
+
   /* Feedbacks: GET allowed for feedback carousel, POST allowed in order to provide feedback without being logged in */
   app.use('/api/Feedbacks/:id', security.isAuthorized())
   /* Users: Only POST is allowed in order to register a new user */
